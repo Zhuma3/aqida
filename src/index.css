@@ -2298,7 +2298,7 @@ select {
 .heritage-postcard-frame {
   position: relative;
   width: 100%;
-  height: 178px;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: 6px;
   border: 1px solid color-mix(in srgb, var(--lapis) 28%, transparent);
@@ -2654,5 +2654,571 @@ select {
     opacity: 0.26;
     -webkit-mask-image: none;
     mask-image: none;
+  }
+}
+
+/* =====================================================================
+   Authentic ʿIlm al-Kalām Scholarly Showcase Blocks
+   (Featured Manuscript Excerpt, Scholars Strip, 5-Stage Progression Ladder)
+   ===================================================================== */
+
+/* Block 1: «مقطع من المخطوط» Featured Manuscript Excerpt Card */
+.featured-manuscript-card {
+  position: relative;
+  padding: 1.35rem 1.45rem;
+  border-radius: var(--radius-md);
+  background: linear-gradient(
+    145deg,
+    var(--bg-paper) 0%,
+    var(--bg-parchment) 65%,
+    color-mix(in srgb, var(--lapis) 5%, var(--bg-parchment)) 100%
+  );
+  border: 1.5px solid var(--gold-border);
+  box-shadow:
+    inset 0 0 0 4px var(--bg-paper),
+    inset 0 0 0 5px color-mix(in srgb, var(--antique-gold) 30%, transparent),
+    var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.featured-manuscript-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.manuscript-selector-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.manuscript-pill {
+  appearance: none;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-paper);
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.manuscript-pill:hover {
+  border-color: var(--antique-gold);
+  background: var(--gold-soft);
+  color: var(--ink-primary);
+}
+
+.manuscript-pill.active {
+  background: linear-gradient(135deg, var(--emerald-deep), var(--lapis));
+  border-color: var(--gold-bright);
+  color: #FAF3E2;
+  box-shadow: var(--shadow-sm);
+}
+
+.featured-manuscript-card .matn-box {
+  margin: 0.15rem 0 0;
+  padding: 1.35rem 1.65rem;
+}
+
+.featured-manuscript-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed color-mix(in srgb, var(--antique-gold) 45%, transparent);
+}
+
+.featured-attribution {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.featured-attribution-scholar {
+  font-family: var(--font-matn);
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--lapis);
+}
+
+[data-theme='dark'] .featured-attribution-scholar {
+  color: var(--gold-bright);
+}
+
+.featured-attribution-source {
+  font-size: 0.79rem;
+  color: var(--ink-muted);
+}
+
+.excerpt-token-primary {
+  font-weight: 700;
+  color: var(--emerald);
+}
+
+.excerpt-token-objection {
+  font-weight: 700;
+  color: var(--crimson);
+}
+
+/* Block 2: Scholars & Sources Card Footer */
+.scholar-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--border-subtle);
+  font-size: 0.76rem;
+  color: var(--lapis);
+  font-weight: 600;
+}
+
+[data-theme='dark'] .scholar-card-footer {
+  color: var(--gold-bright);
+}
+
+/* Block 3: «سلّم مسائل الأمور العامة» 5-Stage Kalām Progression Bar */
+.kalam-ladder-shell {
+  padding: 1.05rem 1.2rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-paper);
+  border: 1.5px solid var(--gold-border);
+  box-shadow:
+    inset 0 0 0 3px var(--bg-paper),
+    inset 0 0 0 4px color-mix(in srgb, var(--lapis) 22%, transparent),
+    var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.kalam-ladder-track {
+  display: flex;
+  align-items: stretch;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding-bottom: 0.2rem;
+}
+
+.kalam-ladder-step {
+  appearance: none;
+  flex: 1 1 0;
+  min-width: 156px;
+  text-align: start;
+  padding: 0.7rem 0.82rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  border-top: 3px solid var(--antique-gold);
+  background: var(--bg-parchment);
+  color: var(--ink-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.kalam-ladder-step:hover {
+  transform: translateY(-2px);
+  border-color: var(--antique-gold);
+  background: color-mix(in srgb, var(--gold-soft) 55%, var(--bg-paper));
+  box-shadow: var(--shadow-sm);
+}
+
+.kalam-ladder-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.kalam-ladder-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  transform: rotate(0deg);
+  background: linear-gradient(135deg, var(--emerald-deep), var(--lapis));
+  border: 1px solid var(--gold-bright);
+  color: #F7E6B6;
+  font-family: var(--font-matn);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.kalam-ladder-pct {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--emerald);
+}
+
+.kalam-ladder-title {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--lapis);
+}
+
+[data-theme='dark'] .kalam-ladder-title {
+  color: var(--gold-bright);
+}
+
+.kalam-ladder-meta {
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+}
+
+.kalam-ladder-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--antique-gold);
+  flex-shrink: 0;
+  padding-inline: 0.05rem;
+  opacity: 0.85;
+}
+
+@media (max-width: 900px) {
+  .kalam-ladder-track {
+    flex-wrap: wrap;
+  }
+
+  .kalam-ladder-arrow {
+    display: none;
+  }
+
+  .kalam-ladder-step {
+    flex: 1 1 calc(50% - 0.35rem);
+  }
+}
+
+@media (max-width: 560px) {
+  .kalam-ladder-step {
+    flex: 1 1 100%;
+  }
+}
+
+/* =====================================================================
+   Full-Book Manuscript Reader (المكتبة المقروءة: الأصفهاني والعبري)
+   ===================================================================== */
+
+.book-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 0.85rem 1.1rem;
+}
+
+.book-reader-layout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.book-reader-layout.toc-collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 980px) {
+  .book-reader-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.book-toc-panel {
+  position: sticky;
+  top: 86px;
+  max-height: calc(100vh - 110px);
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 0.95rem;
+}
+
+@media (max-width: 980px) {
+  .book-toc-panel {
+    position: static;
+    max-height: 380px;
+  }
+}
+
+.book-toc-scroll {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-inline-end: 0.2rem;
+}
+
+.book-toc-group {
+  margin-bottom: 0.55rem;
+}
+
+.book-toc-chapter {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--emerald);
+  padding: 0.3rem 0.45rem;
+  border-bottom: 1px dashed var(--gold-border);
+  margin-bottom: 0.28rem;
+}
+
+.book-toc-item {
+  width: 100%;
+  appearance: none;
+  text-align: start;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  padding: 0.38rem 0.55rem;
+  border-radius: 7px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.14s ease;
+}
+
+.book-toc-item:hover {
+  background: var(--gold-soft);
+  color: var(--ink-primary);
+}
+
+.book-toc-item.active {
+  background: var(--emerald-soft);
+  border-color: var(--emerald-border);
+  color: var(--emerald);
+  font-weight: 700;
+}
+
+.book-folio-page {
+  position: relative;
+  background: linear-gradient(180deg, var(--bg-paper) 0%, var(--bg-parchment) 100%);
+  border: 1.5px solid var(--antique-gold);
+  border-radius: var(--radius-md);
+  padding: 2rem 2.2rem;
+  box-shadow:
+    inset 0 0 0 5px var(--bg-paper),
+    inset 0 0 0 6.5px color-mix(in srgb, var(--antique-gold) 36%, transparent),
+    var(--shadow-md);
+}
+
+@media (max-width: 640px) {
+  .book-folio-page {
+    padding: 1.35rem 1.1rem;
+  }
+}
+
+.book-page-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.55rem;
+}
+
+.book-main-sec-title {
+  margin: 0.25rem 0 1.1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.38rem, 2.2vw, 1.8rem);
+  font-weight: 700;
+  color: var(--lapis);
+  padding-bottom: 0.55rem;
+  border-bottom: 1.5px solid var(--gold-border);
+  line-height: 1.35;
+}
+
+[data-theme='dark'] .book-main-sec-title {
+  color: var(--gold-bright);
+}
+
+.book-blocks-flow {
+  font-family: var(--font-matn);
+  line-height: 2.2;
+  color: var(--ink-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.book-matn-block {
+  margin: 0.3rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--gold-soft) 55%, var(--bg-paper));
+  border: 1px solid var(--gold-border);
+  border-inline-start: 4.5px solid var(--antique-gold);
+}
+
+.book-matn-block.highlighted {
+  border-inline-start-color: var(--crimson);
+}
+
+.book-matn-block p {
+  margin: 0.25rem 0 0;
+  font-weight: 700;
+}
+
+.book-matn-tag {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--antique-gold);
+  letter-spacing: 0.02em;
+}
+
+.book-sharh-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0.55rem 0 0.2rem;
+  color: var(--crimson);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.book-sharh-divider::before,
+.book-sharh-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-border), transparent);
+}
+
+.book-sharh-para {
+  margin: 0;
+  text-align: justify;
+}
+
+.book-nav-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.8rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--gold-border);
+}
+
+.book-continuous-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.book-chapter-band {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.book-chapter-banner {
+  padding-bottom: 0.45rem;
+  border-bottom: 2px solid var(--gold-border);
+}
+
+.book-section-unit {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px dashed var(--border-strong);
+}
+
+.book-section-heading {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-matn);
+  font-size: 1.25rem;
+  color: var(--emerald);
+}
+
+.book-parallel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  align-items: start;
+}
+
+@media (max-width: 1080px) {
+  .book-parallel-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.book-search-mark {
+  background: rgba(207, 169, 88, 0.45);
+  color: inherit;
+  padding: 0 0.14rem;
+  border-radius: 3px;
+}
+
+@media print {
+  .andalus-frieze,
+  .topbar,
+  .book-toolbar,
+  .book-toc-panel,
+  .book-nav-footer,
+  .footer-skyline,
+  .app-footer {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .workspace-container {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  .book-reader-layout {
+    display: block !important;
+  }
+
+  .book-folio-page {
+    border: none !important;
+    box-shadow: none !important;
+    background: #fff !important;
+    padding: 0.4cm !important;
+  }
+
+  .book-matn-block {
+    break-inside: avoid;
+    border-color: #999 !important;
+    background: #f9f7f2 !important;
+  }
+
+  .unwan-backdrop {
+    display: none !important;
+  }
+
+  .unwan-header {
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
   }
 }

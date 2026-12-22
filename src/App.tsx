@@ -39,6 +39,7 @@ import { ArgumentLab } from './components/ArgumentLab';
 import { SmartRevision } from './components/SmartRevision';
 import { SourcesPanel } from './components/SourcesPanel';
 import { TutorDrawer } from './components/TutorDrawer';
+import { BookReader, FullBookId } from './components/BookReader';
 
 const CalligraphicCrest: React.FC = () => (
   <div className="brand-crest" aria-hidden="true">
@@ -93,7 +94,8 @@ const FooterSkyline: React.FC = () => (
 
 export const App: React.FC = () => {
   const [course, setCourse] = useState<CourseDefinition>(umurAmmaCourse);
-  const [activeView, setActiveView] = useState<'course' | 'lesson'>('course');
+  const [activeView, setActiveView] = useState<'course' | 'lesson' | 'books'>('course');
+  const [activeBookId, setActiveBookId] = useState<FullBookId>('isfahani');
   const [activeLessonId, setActiveLessonId] = useState<string>(umurAmmaCourse.lessons[0].id);
   const [activeModule, setActiveModule] = useState<ModuleId>('reader');
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
@@ -137,6 +139,12 @@ export const App: React.FC = () => {
     setActiveLessonId(lessonId);
     setActiveModule(initialModule);
     setActiveView('lesson');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenBook = (bookId: FullBookId) => {
+    setActiveBookId(bookId);
+    setActiveView('books');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -365,6 +373,15 @@ export const App: React.FC = () => {
               لوحة المقرر
             </button>
 
+            <button
+              className={`btn btn-sm ${activeView === 'books' ? 'btn-primary' : ''}`}
+              onClick={() => setActiveView('books')}
+              title="قراءة شرح الأصفهاني وشرح العبري كاملاً"
+            >
+              <BookOpen size={14} />
+              المكتبة المقروءة
+            </button>
+
             {activeView === 'lesson' && (
               <select
                 className="input-field"
@@ -428,7 +445,16 @@ export const App: React.FC = () => {
             course={course}
             workspaces={workspaces}
             onSelectLesson={handleSelectLesson}
+            onOpenBook={handleOpenBook}
             onExportFullCourseNotes={handleExportFullCourseNotes}
+          />
+        </main>
+      ) : activeView === 'books' ? (
+        <main className="workspace-container">
+          <BookReader
+            initialBookId={activeBookId}
+            onSelectBook={setActiveBookId}
+            onBackToCourse={() => setActiveView('course')}
           />
         </main>
       ) : (

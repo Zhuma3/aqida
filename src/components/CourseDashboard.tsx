@@ -12,19 +12,22 @@ import {
   Layers,
   Library,
   Presentation,
+  RotateCw,
+  ScrollText,
   Search,
-  Sparkles,
-  X
+  Sparkles
 } from 'lucide-react';
 import { CourseDefinition, Lesson, ModuleId } from '../types/lesson';
 import { localLibraryBooks } from '../data/libraryCatalog';
 import { WorkspaceState } from '../utils/storage';
 import { CategoriesMap } from './CategoriesMap';
+import { FullBookId } from './BookReader';
 
 interface CourseDashboardProps {
   course: CourseDefinition;
   workspaces: Record<string, WorkspaceState>;
   onSelectLesson: (lessonId: string, initialModule?: ModuleId) => void;
+  onOpenBook?: (bookId: FullBookId) => void;
   onExportFullCourseNotes: () => void;
 }
 
@@ -100,51 +103,141 @@ const MosqueSkylineDivider: React.FC<{ label?: string }> = ({ label }) => (
   </div>
 );
 
-interface HeritagePostcardItem {
+interface ScholarSourceCard {
   id: string;
   badge: string;
   title: string;
+  workTitle: string;
   subtitle: string;
   src: string;
   pos: string;
+  targetLessonId: string;
+  actionLabel: string;
 }
 
 const asset = (file: string) => `${import.meta.env.BASE_URL}assets/${file}`;
 
-const HERITAGE_POSTCARDS: HeritagePostcardItem[] = [
+const SCHOLAR_SOURCE_CARDS: ScholarSourceCard[] = [
   {
-    id: 'alhambra',
-    badge: 'الأندلس',
-    title: 'قصر الحمراء والتذهيب الأندلسي',
-    subtitle: 'لوحة غرناطة داخل قوس متعدد الفصوص بإطار لازوردي وذهبي',
+    id: 'baydawi',
+    badge: 'المتن المحوري · الأمور العامة',
+    title: 'القاضي البيضاوي (ت ٦٨٥ هـ)',
+    workTitle: 'متن «مصباح الأرواح»',
+    subtitle: 'المتن الكلامي المحرّر الذي رتّب أصول الأمور الكلية ومقدمات إثبات الصانع مع محاكمة الحكماء.',
     src: asset('andalus-arch.jpg'),
-    pos: 'center 32%'
+    pos: 'center 32%',
+    targetLessonId: 'l1-wujud-ishtirak',
+    actionLabel: 'افتح المسألة ١'
   },
   {
-    id: 'nuriyya',
-    badge: 'دمشق · ٥٦٣ هـ',
-    title: 'المدرسة النورية الكبرى',
-    subtitle: 'من أحسن مدارس الدنيا مظهراً — طراز سلجوقي وأوقاف للعلم',
-    src: asset('madrasa-nuriyya.jpg'),
-    pos: 'center 4%'
+    id: 'isfahani',
+    badge: 'مخطوط مكتبتك · ٩ مسائل مدمجة',
+    title: 'شمس الدين الأصفهاني (ت ٧٤٩ هـ)',
+    workTitle: 'شرح «مصباح الأرواح»',
+    subtitle: 'تحقيقات ونقود دقيقة لأدلة البداهة والوجود الذهني والإمكان والتعيّن والوحدة من ملفك الأصلي.',
+    src: asset('andalus-scholars-art.jpg'),
+    pos: 'center 20%',
+    targetLessonId: 'l9-taayyun-tashakhkhus',
+    actionLabel: 'افتح المسألة ٩'
   },
   {
-    id: 'manuscript',
-    badge: 'المخطوط والفلك',
-    title: 'فنّ المخطوط والإسطرلاب',
-    subtitle: 'مخطوطات كوفية وإسطرلاب نحاسي وعمارة قبة الصخرة',
+    id: 'ibri',
+    badge: 'مخطوط مكتبتك · ٦ مسائل مدمجة',
+    title: 'برهان الدين العبري (ت ٧٤٣ هـ)',
+    workTitle: 'شرح «مصباح الأرواح»',
+    subtitle: 'يمتاز بصفاء التقسيم البرهاني ومثال «كفّتَي الميزان» في الإمكان وتحرير العلل والتقابل.',
+    src: asset('andalus-courtyard.jpg'),
+    pos: 'center 42%',
+    targetLessonId: 'l5-wujub-imkan',
+    actionLabel: 'افتح المسألة ٥'
+  },
+  {
+    id: 'maqulat-munazara',
+    badge: 'الوحدة الخامسة ومختبر الأدلة',
+    title: 'شروح المقولات والمناظرة',
+    workTitle: 'البدر العلاة · كفاية الساعي · الواضح',
+    subtitle: 'حواشي القره داغي والبنجويني وأبي عليان وطاش كبري زاده لضبط المقولات العشر وآداب البحث.',
     src: asset('manuscript-astrolabe.jpg'),
-    pos: 'center center'
-  },
-  {
-    id: 'matbuli',
-    badge: 'الحجاز · ١٠٢١ هـ',
-    title: 'بيت المتبولي بجدة التاريخية',
-    subtitle: 'العمارة الحجازية والرواشين الخشبية والأسقف الهندسية',
-    src: asset('bayt-matbuli.jpg'),
-    pos: 'center 25%'
+    pos: 'center center',
+    targetLessonId: 'l12-maqulat-intro',
+    actionLabel: 'افتح المسألة ١٢'
   }
 ];
+
+interface FeaturedExcerptSpec {
+  id: string;
+  lessonId: string;
+  passageId: string;
+  shortLabel: string;
+}
+
+const FEATURED_MANUSCRIPT_EXCERPTS: FeaturedExcerptSpec[] = [
+  {
+    id: 'ex-l1',
+    lessonId: 'l1-wujud-ishtirak',
+    passageId: 'l1-baydawi-isfahani',
+    shortLabel: '١ · بداهة الوجود واشتراكه'
+  },
+  {
+    id: 'ex-l2',
+    lessonId: 'wujud-zaid-ala-al-mahiyya',
+    passageId: 'taftazani-329',
+    shortLabel: '٢ · زيادة الوجود ذهناً'
+  },
+  {
+    id: 'ex-l5',
+    lessonId: 'l5-wujub-imkan',
+    passageId: 'l5-isfahani-ibri-itibari',
+    shortLabel: '٣ · الإمكان وكفّتا الميزان'
+  },
+  {
+    id: 'ex-l9',
+    lessonId: 'l9-taayyun-tashakhkhus',
+    passageId: 'l9-p1-mahiyya-taayyun',
+    shortLabel: '٤ · الماهية والتعيّن'
+  }
+];
+
+interface KalamStage {
+  unitId: string;
+  num: number;
+  title: string;
+}
+
+const KALAM_LADDER_STAGES: KalamStage[] = [
+  { unitId: 'unit-1', num: 1, title: 'الوجود والماهية' },
+  { unitId: 'unit-2', num: 2, title: 'الإمكان والعلة' },
+  { unitId: 'unit-3', num: 3, title: 'الجوهر والعرض' },
+  { unitId: 'unit-4', num: 4, title: 'الوحدة والتعيّن' },
+  { unitId: 'unit-5', num: 5, title: 'المقولات العشر' }
+];
+
+const EXCERPT_RUBRIC_REGEX =
+  /(^|[\s«»"()[\].,،؛:])(فإن قيل|إن قيل|والجواب|الجواب|وشرح|قوله|أقول|قلتُ|قلت|قال|قيل|قلنا)(?=$|[\s«»"()[\].,،؛:])/g;
+
+function renderRubricatedExcerpt(text: string): React.ReactNode {
+  const parts: React.ReactNode[] = [];
+  let lastIndex = 0;
+  for (const match of text.matchAll(EXCERPT_RUBRIC_REGEX)) {
+    const start = match.index ?? 0;
+    const prefix = match[1];
+    const word = match[2];
+    const wordStart = start + prefix.length;
+    if (wordStart > lastIndex) {
+      parts.push(text.slice(lastIndex, wordStart));
+    }
+    parts.push(
+      <span key={wordStart} className="rubric-word">
+        {word}
+      </span>
+    );
+    lastIndex = wordStart + word.length;
+  }
+  if (lastIndex < text.length) {
+    parts.push(text.slice(lastIndex));
+  }
+  return parts.length > 0 ? parts : text;
+}
 
 const UNIT_BANNER_IMAGES: Record<string, { src: string; alt: string; pos: string }> = {
   'unit-1': {
@@ -200,12 +293,35 @@ export const CourseDashboard: React.FC<CourseDashboardProps> = ({
   course,
   workspaces,
   onSelectLesson,
+  onOpenBook,
   onExportFullCourseNotes
 }) => {
   const [view, setView] = useState<'roadmap' | 'categories' | 'library' | 'glossary'>('roadmap');
   const [searchQuery, setSearchQuery] = useState('');
   const [shelfFilter, setShelfFilter] = useState<'all' | 'kalam' | 'falsafa' | 'maqulat' | 'mantiq'>('all');
-  const [lightboxItem, setLightboxItem] = useState<HeritagePostcardItem | null>(null);
+  const [excerptIndex, setExcerptIndex] = useState<number>(0);
+
+  const featuredExcerpts = useMemo(() => {
+    return FEATURED_MANUSCRIPT_EXCERPTS.map((spec) => {
+      const lesson = course.lessons.find((l) => l.id === spec.lessonId) ?? course.lessons[0];
+      const passage = lesson.passages.find((p) => p.id === spec.passageId) ?? lesson.passages[0];
+      return { ...spec, lesson, passage };
+    });
+  }, [course.lessons]);
+
+  const activeExcerpt = featuredExcerpts[excerptIndex % featuredExcerpts.length];
+
+  const handleJumpToUnit = (unitId: string) => {
+    setView('roadmap');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        document.getElementById(`section-${unitId}`)?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      });
+    });
+  };
 
   const courseStats = useMemo(() => {
     let totalDone = 0;
@@ -344,6 +460,16 @@ export const CourseDashboard: React.FC<CourseDashboardProps> = ({
                 <BookMarked size={14} />
                 خزانة كتبك المرجعية ({localLibraryBooks.length})
               </button>
+              {onOpenBook && (
+                <button
+                  className="btn btn-sm btn-gold"
+                  style={{ background: 'rgba(207, 169, 88, 0.25)', color: '#FFF3CE', borderColor: '#EBD08A' }}
+                  onClick={() => onOpenBook('isfahani')}
+                >
+                  <ScrollText size={14} />
+                  المكتبة المقروءة (كتابان كاملان)
+                </button>
+              )}
               <button
                 className={`btn btn-sm ${view === 'glossary' ? 'btn-primary' : 'hero-btn-light'}`}
                 onClick={() => setView('glossary')}
@@ -404,77 +530,212 @@ export const CourseDashboard: React.FC<CourseDashboardProps> = ({
         </div>
       </section>
 
-      {/* Cultural Heritage Visual Art Strip — «عبق الحضارة والعلم» */}
-      <section className="heritage-gallery-strip" aria-label="معرض عبق الحضارة والعلم">
+      {/* Block 1: «مقطع من المخطوط» — Featured Verbatim Manuscript Excerpt */}
+      <section className="featured-manuscript-card" aria-label="مقطع من المخطوط">
+        <CornerRosette pos="tr" />
+        <CornerRosette pos="tl" />
+
+        <div className="featured-manuscript-head">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+            <span className="heritage-ribbon crimson" style={{ fontSize: '0.78rem' }}>
+              <ScrollText size={13} />
+              مقطع من المخطوط · نصوص مصباح الأرواح وشروحه
+            </span>
+            <span className="pill pill-muted">{activeExcerpt.lesson.numberLabel}</span>
+          </div>
+
+          <div className="manuscript-selector-pills">
+            {featuredExcerpts.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                className={`manuscript-pill ${idx === excerptIndex ? 'active' : ''}`}
+                onClick={() => setExcerptIndex(idx)}
+              >
+                {item.shortLabel}
+              </button>
+            ))}
+            <button
+              type="button"
+              className="btn btn-sm btn-gold"
+              onClick={() => setExcerptIndex((prev) => (prev + 1) % featuredExcerpts.length)}
+              title="عرض موضع آخر من المتون والشروح"
+            >
+              <RotateCw size={13} />
+              موضع آخر
+            </button>
+          </div>
+        </div>
+
+        <div className="matn-box">
+          <div className="matn-folio-head">
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+              <BookOpen size={14} />
+              <span>{activeExcerpt.passage.title}</span>
+            </span>
+            <span style={{ color: 'var(--crimson)', fontWeight: 600, fontSize: '0.73rem' }}>
+              نص أصلي مباشر مع التمييز بالمداد الأحمر
+            </span>
+          </div>
+          <p className="matn-text" style={{ fontSize: '1.38rem', lineHeight: 2.25 }}>
+            {activeExcerpt.passage.segments.map((seg, i) =>
+              seg.termId ? (
+                <span
+                  key={i}
+                  className={
+                    seg.emphasis === 'objection'
+                      ? 'excerpt-token-objection'
+                      : 'excerpt-token-primary'
+                  }
+                >
+                  {renderRubricatedExcerpt(seg.text)}
+                </span>
+              ) : (
+                <React.Fragment key={i}>{renderRubricatedExcerpt(seg.text)}</React.Fragment>
+              )
+            )}
+          </p>
+        </div>
+
+        <div className="featured-manuscript-footer">
+          <div className="featured-attribution">
+            <span className="featured-attribution-scholar">{activeExcerpt.passage.scholar}</span>
+            <span className="featured-attribution-source">
+              {activeExcerpt.passage.book} · {activeExcerpt.passage.citationLabel}
+            </span>
+          </div>
+
+          <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap' }}>
+            <button
+              type="button"
+              className="btn btn-sm"
+              onClick={() => onSelectLesson(activeExcerpt.lesson.id, 'board')}
+            >
+              <Presentation size={14} />
+              السبورة
+            </button>
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              onClick={() => onSelectLesson(activeExcerpt.lesson.id, 'reader')}
+            >
+              انتقل إلى المسألة
+              <ArrowLeft size={14} />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Block 2: «أعلام الخزانة ومصادر المقرر» — 4-Card Primary Texts & Scholars Strip */}
+      <section className="heritage-gallery-strip" aria-label="أعلام الخزانة ومصادر المقرر">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
-          <span className="heritage-ribbon crimson" style={{ fontSize: '0.78rem' }}>
-            <Sparkles size={13} />
-            عبق الحضارة والعلم · شواهد العمارة والمخطوط
+          <span className="heritage-ribbon lapis" style={{ fontSize: '0.78rem' }}>
+            <BookMarked size={13} />
+            أعلام الخزانة ومصادر المقرر · المتون والشروح المعتمدة
           </span>
-          <span style={{ fontSize: '0.8rem', color: 'var(--ink-muted)' }}>
-            انقر على أي لوحة لمشاهدتها بحجمٍ كامل
-          </span>
+          <button
+            type="button"
+            className="btn btn-sm btn-ghost"
+            onClick={() => setView('library')}
+          >
+            تصفّح الخزانة الكاملة ({localLibraryBooks.length})
+            <ArrowLeft size={13} />
+          </button>
         </div>
 
         <div className="heritage-gallery-grid">
-          {HERITAGE_POSTCARDS.map((card) => (
+          {SCHOLAR_SOURCE_CARDS.map((card) => (
             <button
               key={card.id}
               type="button"
               className="heritage-postcard"
-              onClick={() => setLightboxItem(card)}
+              onClick={() => onSelectLesson(card.targetLessonId, 'reader')}
             >
               <div className="heritage-postcard-frame">
                 <img
                   className="heritage-postcard-img"
                   src={card.src}
-                  alt={card.title}
+                  alt={`${card.title} — ${card.workTitle}`}
                   style={{ objectPosition: card.pos }}
                 />
                 <span className="heritage-postcard-badge">{card.badge}</span>
               </div>
-              <div className="heritage-postcard-caption">
+              <div className="heritage-postcard-caption" style={{ flex: 1 }}>
                 <span className="heritage-postcard-title">{card.title}</span>
+                <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--emerald)' }}>
+                  {card.workTitle}
+                </span>
                 <span className="heritage-postcard-sub">{card.subtitle}</span>
+                <div className="scholar-card-footer">
+                  <span>{card.actionLabel}</span>
+                  <ArrowLeft size={13} />
+                </div>
               </div>
             </button>
           ))}
         </div>
       </section>
 
-      {lightboxItem && (
-        <div
-          className="heritage-lightbox"
-          role="dialog"
-          aria-modal="true"
-          aria-label={lightboxItem.title}
-          onClick={() => setLightboxItem(null)}
-        >
-          <div className="heritage-lightbox-card" onClick={(e) => e.stopPropagation()}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
-              <div>
-                <span className="pill pill-gold" style={{ marginBottom: '0.25rem' }}>{lightboxItem.badge}</span>
-                <h3 style={{ margin: 0, fontFamily: 'var(--font-matn)', fontSize: '1.45rem' }}>
-                  {lightboxItem.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                className="btn btn-sm"
-                onClick={() => setLightboxItem(null)}
-                aria-label="إغلاق الصورة"
-              >
-                <X size={16} />
-                إغلاق
-              </button>
-            </div>
-            <img className="heritage-lightbox-img" src={lightboxItem.src} alt={lightboxItem.title} />
-            <p style={{ margin: '0.7rem 0 0', fontSize: '0.88rem', color: 'var(--ink-secondary)', textAlign: 'center' }}>
-              {lightboxItem.subtitle}
-            </p>
-          </div>
+      {/* Block 3: «سلّم مسائل الأمور العامة» — 5-Stage Kalām Progression Bar */}
+      <section className="kalam-ladder-shell" aria-label="سلّم مسائل الأمور العامة">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+          <span className="heritage-ribbon" style={{ fontSize: '0.78rem' }}>
+            <Layers size={13} />
+            سلّم مسائل الأمور العامة · خريطة التدرّج الكلامي
+          </span>
+          <span style={{ fontSize: '0.79rem', color: 'var(--ink-muted)' }}>
+            انقر على أي مرحلة للانتقال مباشرةً إلى وحدتها
+          </span>
         </div>
-      )}
+
+        <div className="kalam-ladder-track">
+          {KALAM_LADDER_STAGES.map((stage, idx) => {
+            const unit = course.units.find((u) => u.id === stage.unitId);
+            const unitLessons = unit
+              ? (unit.lessonIds
+                  .map((id) => course.lessons.find((l) => l.id === id))
+                  .filter(Boolean) as Lesson[])
+              : [];
+            const done = unitLessons.reduce(
+              (acc, l) => acc + computeLessonProgress(l, workspaces[l.id]).done,
+              0
+            );
+            const total = unitLessons.reduce(
+              (acc, l) => acc + computeLessonProgress(l, workspaces[l.id]).total,
+              0
+            );
+            const pct = Math.round((done / Math.max(1, total)) * 100);
+            const countLabel =
+              unitLessons.length === 1
+                ? 'مسألة واحدة'
+                : `${toArabicDigits(unitLessons.length)} مسائل`;
+
+            return (
+              <React.Fragment key={stage.unitId}>
+                <button
+                  type="button"
+                  className="kalam-ladder-step"
+                  onClick={() => handleJumpToUnit(stage.unitId)}
+                >
+                  <div className="kalam-ladder-step-top">
+                    <span className="kalam-ladder-num">{toArabicDigits(stage.num)}</span>
+                    <span className="kalam-ladder-pct">{pct}%</span>
+                  </div>
+                  <span className="kalam-ladder-title">{stage.title}</span>
+                  <span className="kalam-ladder-meta">
+                    {unit?.numberLabel ?? `المرحلة ${toArabicDigits(stage.num)}`} · {countLabel}
+                  </span>
+                </button>
+                {idx < KALAM_LADDER_STAGES.length - 1 && (
+                  <div className="kalam-ladder-arrow" aria-hidden="true">
+                    <ArrowLeft size={16} />
+                  </div>
+                )}
+              </React.Fragment>
+            );
+          })}
+        </div>
+      </section>
 
       <MosqueSkylineDivider label="مسار مسائل المقرر" />
 
@@ -496,7 +757,11 @@ export const CourseDashboard: React.FC<CourseDashboardProps> = ({
             const bannerImg = UNIT_BANNER_IMAGES[unit.id] ?? UNIT_BANNER_IMAGES['unit-1'];
 
             return (
-              <section key={unit.id} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              <section
+                key={unit.id}
+                id={`section-${unit.id}`}
+                style={{ display: 'flex', flexDirection: 'column', gap: '1rem', scrollMarginTop: '88px' }}
+              >
                 <div className="unit-heritage-banner">
                   <img
                     className="unit-banner-bg"
@@ -719,6 +984,25 @@ export const CourseDashboard: React.FC<CourseDashboardProps> = ({
                       </span>
                     ))}
                   </div>
+                )}
+
+                {onOpenBook && (bk.id === 'bk-isfahani' || bk.id === 'bk-ibri') && (
+                  <button
+                    type="button"
+                    className="btn btn-sm btn-gold"
+                    style={{
+                      width: '100%',
+                      marginTop: '0.35rem',
+                      background: 'rgba(207, 169, 88, 0.22)',
+                      borderColor: 'rgba(235, 208, 138, 0.72)',
+                      color: '#FFF3CE'
+                    }}
+                    onClick={() => onOpenBook(bk.id === 'bk-isfahani' ? 'isfahani' : 'ibri')}
+                  >
+                    <BookOpen size={14} />
+                    اقرأ الكتاب كاملاً
+                    <ArrowLeft size={14} />
+                  </button>
                 )}
               </article>
             ))}
