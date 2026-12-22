@@ -1,0 +1,16 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# OS & editor files
+.DS_Store
+*.log
+.env
+.env.*
+
+# Local reference library (254 MB PDFs/DOCXs kept locally only)
+علم الكلام/
+
+# Unused raw PNG copies (optimized .jpg versions are tracked in public/assets/)
+public/assets/manuscript-collage.png
+public/assets/scholars-andalus.png
