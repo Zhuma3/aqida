@@ -13,6 +13,7 @@ import { l11TaqabulTaghayurLesson } from './lessons/l11TaqabulTaghayur';
 import { l12MaqulatIntroLesson } from './lessons/l12MaqulatIntro';
 import { l13KammKayfLesson } from './lessons/l13KammKayf';
 import { l14MaqulatNisbiyyaLesson } from './lessons/l14MaqulatNisbiyya';
+import { iqtihadWujudLesson } from './lessons/iqtisadWujud';
 
 export const umurAmmaCourse: CourseDefinition = {
   id: 'aqida-umur-amma-full',
@@ -42,7 +43,8 @@ export const umurAmmaCourse: CourseDefinition = {
       lessonIds: [
         l5WujubImkanLesson.id,
         l6QidamHuduthLesson.id,
-        l7IllaTasalsulLesson.id
+        l7IllaTasalsulLesson.id,
+        iqtihadWujudLesson.id
       ]
     },
     {
@@ -90,6 +92,7 @@ export const umurAmmaCourse: CourseDefinition = {
     l11TaqabulTaghayurLesson,
     l12MaqulatIntroLesson,
     l13KammKayfLesson,
-    l14MaqulatNisbiyyaLesson
+    l14MaqulatNisbiyyaLesson,
+    iqtihadWujudLesson
   ]
 };
